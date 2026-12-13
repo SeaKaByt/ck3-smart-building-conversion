@@ -18,9 +18,10 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ---
 
-## Features (`v1.0.0`)
+## Features (`v1.0.1`)
 
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
+- **Cancel-Safe**: Cancelling a replacement construction cleanly clears pending conversion state (`on_building_cancelled`) so empty-slot exploits cannot happen.
 - **Full CK3 `1.21.* (Florin)` Coverage**: Auto-generated directly from the CK3 `1.21.1.1` building database, supporting **all 236 vanilla primary (`pb_*`) and district building series**.
 - **Dedicated Game Rules Tab (`Smart Building Conversion`)**:
   - **Keep Level - 1 (Recommended, Default)**: Balanced renovation trade-off — saves decades of rebuilding while preventing free mid-war building swaps.
