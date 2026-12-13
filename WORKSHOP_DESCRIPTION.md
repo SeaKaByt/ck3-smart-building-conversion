@@ -22,6 +22,7 @@ In vanilla Crusader Kings III, replacing a high-level building forces you to sta
 [*] [b]Languages[/b]: English & Traditional Chinese (繁體中文).
 [/list]
 
-[h2]Open Source & Companion Mod[/h2]
+[h2]Open Source, Collection & Companion Mod[/h2]
+[b]Recommended Steam Collection:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142]Strategic & Immersive CK3 (1.21 Florin)[/url]
 GitHub Repository: https://github.com/SeaKaByt/ck3-smart-building-conversion
 Also check out our companion mod: [b]Ambitious & Reactive AI[/b]!

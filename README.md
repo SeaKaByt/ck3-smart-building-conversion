@@ -33,6 +33,11 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ---
 
+## Recommended Collection & Companion Mod
+
+- **Steam Workshop Collection**: **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)**
+- **Companion Mod**: **[Ambitious & Reactive AI](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)**
+
 ## Feedback & Contributing
 
 Open an **Issue** on GitHub or comment on Steam Workshop with any bug reports or compatibility notes!
