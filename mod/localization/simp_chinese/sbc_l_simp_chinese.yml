@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ game_rule_category_sbc:0 "Smart Building Conversion"
+ rule_sbc_conversion_mode_rule:0 "SBC：替換建築保留等級模式"
+ setting_sbc_mode_minus_one:0 "保留「原等級 - 1」（推薦）"
+ setting_sbc_mode_minus_one_desc:0 "使用原版「替換建築」功能改建高等級建築時，只需完成 1 級翻新工程，完工後會自動繼承舊建築基礎升至「原等級 - 1」（例如 5 級轉 4 級）。"
+ setting_sbc_mode_full:0 "100% 保留原等級"
+ setting_sbc_mode_full_desc:0 "替換高等級建築完成 1 級翻新工程後，自動升至與舊建築相同的完整等級（例如 5 級轉 5 級）。"
+ setting_sbc_mode_off:0 "關閉"
+ setting_sbc_mode_off_desc:0 "恢復原版行為：替換建築一律從 1 級重新建造。"
+
+ sbc_converted_title:0 "建築無損改建完成！"
+ sbc_converted_desc:0 "位於[sbc_province.GetName]的新建築已繼承原有地基並自動升級完成！"

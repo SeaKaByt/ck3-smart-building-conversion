@@ -1,0 +1,10 @@
+﻿# Smart Building Conversion v1.0.0 - Game Rules
+
+sbc_conversion_mode_rule = {
+	categories = { sbc }
+	default = sbc_mode_minus_one
+
+	sbc_mode_minus_one = {}
+	sbc_mode_full = {}
+	sbc_mode_off = {}
+}

@@ -1,0 +1,81 @@
+﻿# Smart Building Conversion v1.0.0 - Additive Building Lifecycle Hooks
+# Zero vanilla overwrites, zero GUI edits.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		sbc_on_game_start_snapshot
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		sbc_on_yearly_player_snapshot
+	}
+}
+
+on_building_started = {
+	on_actions = {
+		sbc_on_building_started
+	}
+}
+
+on_building_completed = {
+	on_actions = {
+		sbc_on_building_completed
+	}
+}
+
+sbc_on_game_start_snapshot = {
+	effect = {
+		every_player = {
+			every_held_title = {
+				limit = { tier = tier_barony }
+				title_province ?= {
+					sbc_snapshot_province_buildings = yes
+				}
+			}
+		}
+	}
+}
+
+# Root = playable ruler
+sbc_on_yearly_player_snapshot = {
+	trigger = {
+		is_ai = no
+		is_landed = yes
+		NOT = { has_game_rule = sbc_mode_off }
+	}
+	effect = {
+		every_held_title = {
+			limit = { tier = tier_barony }
+			title_province ?= {
+				sbc_snapshot_province_buildings = yes
+			}
+		}
+	}
+}
+
+# Root = province
+sbc_on_building_started = {
+	trigger = {
+		NOT = { has_game_rule = sbc_mode_off }
+		exists = county.holder
+		county.holder = { is_ai = no }
+	}
+	effect = {
+		sbc_detect_replaced_building = yes
+	}
+}
+
+# Root = province
+sbc_on_building_completed = {
+	trigger = {
+		NOT = { has_game_rule = sbc_mode_off }
+		exists = county.holder
+		county.holder = { is_ai = no }
+	}
+	effect = {
+		sbc_apply_converted_level = yes
+		sbc_snapshot_province_buildings = yes
+	}
+}

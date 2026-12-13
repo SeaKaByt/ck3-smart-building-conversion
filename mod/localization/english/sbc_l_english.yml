@@ -1,0 +1,12 @@
+﻿l_english:
+ game_rule_category_sbc:0 "Smart Building Conversion"
+ rule_sbc_conversion_mode_rule:0 "SBC: Building Replacement Level Retention"
+ setting_sbc_mode_minus_one:0 "Keep Level - 1 (Recommended)"
+ setting_sbc_mode_minus_one_desc:0 "When you replace a high-level building using the normal Replace button, once the Level 1 renovation completes it automatically upgrades to the previous building's Level - 1 (e.g. Lv 5 -> Lv 4)."
+ setting_sbc_mode_full:0 "Keep 100% Full Level"
+ setting_sbc_mode_full_desc:0 "When you replace a high-level building, once the Level 1 renovation completes it automatically upgrades to the full previous building level (e.g. Lv 5 -> Lv 5)."
+ setting_sbc_mode_off:0 "Disabled"
+ setting_sbc_mode_off_desc:0 "Vanilla behavior: replaced buildings always restart at Level 1."
+
+ sbc_converted_title:0 "Smart Building Conversion Complete!"
+ sbc_converted_desc:0 "Your new building in [sbc_province.GetName] inherited the previous structure's foundations and automatically upgraded!"

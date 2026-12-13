@@ -1,0 +1,37 @@
+# Smart Building Conversion (Crusader Kings III)
+
+> **Stop losing years of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button!**
+
+[![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+---
+
+## Why This Mod Exists
+
+In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 building wipes out everything and forces you to rebuild the new building from **Level 1**, wasting thousands of gold and decades of build time.
+
+**Smart Building Conversion (SBC)** fixes this seamlessly — with **ZERO `.gui` overwrites** and **ZERO clunky custom menus**:
+1. Simply use CK3's **native Replace Building button** on any high-level building in your domain.
+2. Pay the normal Level 1 renovation cost and wait for the short Level 1 build to finish.
+3. The moment it finishes, your new building **automatically inherits the previous building's foundations** and upgrades to **Level `Old - 1`** (recommended default, e.g. Lv 5 → Lv 4) or **100% Full Level** (selectable via Game Rule)!
+
+---
+
+## Features (`v1.0.0`)
+
+- **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
+- **Full CK3 `1.21.* (Florin)` Coverage**: Auto-generated directly from the CK3 `1.21.1.1` building database, supporting **all 236 vanilla primary (`pb_*`) and district building series**.
+- **Dedicated Game Rules Tab (`Smart Building Conversion`)**:
+  - **Keep Level - 1 (Recommended, Default)**: Balanced renovation trade-off — saves decades of rebuilding while preventing free mid-war building swaps.
+  - **Keep 100% Full Level**: Preserves the exact previous level (clamped safely to the new building's max level).
+  - **Disabled**: Vanilla behavior.
+- **Zero Performance Impact**: Tracks only player domain holdings on construction start/completion and yearly pulse.
+- **100% UI & Modlist Compatible**: Zero `.gui` overwrites and zero vanilla building-file overwrites. Works cleanly alongside **Ambitious & Reactive AI**, **More Interactive Vassals**, and UI mods.
+- **Languages**: English & Traditional Chinese (`繁體中文`).
+
+---
+
+## Feedback & Contributing
+
+Open an **Issue** on GitHub or comment on Steam Workshop with any bug reports or compatibility notes!
