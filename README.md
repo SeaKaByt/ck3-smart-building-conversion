@@ -18,7 +18,7 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ---
 
-## Features (`v1.1.1`)
+## Features (`v1.2.0`)
 
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
 - **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series, Tiers 1–10)**: Covers **58 primary district series** (including 10-tier resource lines) and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.

@@ -1,4 +1,4 @@
-[h1]Smart Building Conversion (v1.1.1)[/h1]
+[h1]Smart Building Conversion (v1.2.0)[/h1]
 [b]Stop losing decades of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button![/b]
 
 In vanilla Crusader Kings III, replacing a high-level building forces you to start over from Level 1, discouraging you from ever adapting your domain to new eras or strategies.

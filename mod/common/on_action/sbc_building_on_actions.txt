@@ -92,13 +92,11 @@ sbc_on_building_cancelled = {
 		OR = {
 			has_variable = sbc_pending_primary
 			has_variable = sbc_pending_sub
-			has_variable = sbc_pending_level
 		}
 	}
 	effect = {
 		if = { limit = { has_variable = sbc_pending_primary } remove_variable = sbc_pending_primary }
 		if = { limit = { has_variable = sbc_pending_sub } remove_variable = sbc_pending_sub }
-		if = { limit = { has_variable = sbc_pending_level } remove_variable = sbc_pending_level }
 		sbc_snapshot_province_buildings = yes
 	}
 }
