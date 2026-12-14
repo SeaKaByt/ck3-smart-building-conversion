@@ -18,12 +18,13 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ---
 
-## Features (`v1.1.0`)
+## Features (`v1.1.1`)
 
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
-- **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series)**: Covers **58 primary district series** and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
-- **Strict Primary-Level Cap & Shrink Protection**:
+- **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series, Tiers 1–10)**: Covers **58 primary district series** (including 10-tier resource lines) and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
+- **Strict Vanilla Rule Enforcement (Cap, Holding Tier & Era Safety)**:
   - **Sub-building level NEVER exceeds its host primary building's `district_level_requirement`**: Even in *100% Full Level* mode, a sub-building is safely clamped to what its current host primary building allows.
+  - **Holding-tier & innovation gates**: Primary and resource buildings also respect `holding_district_level_2/3/4_trigger` and era/innovation unlocks so nothing ever upgrades past what your castle/city/era permits.
   - **Clean Primary vs. Sub-building Isolation**: Replacing a high-level primary district (which shrinks sub-building slots under *Keep Level - 1*, e.g. Lv 4 → Lv 3) isolates `sbc_pending_primary` from wiped sub-buildings so destroyed sub-buildings never corrupt the new primary building's level.
 - **Cancel-Safe**: Cancelling a replacement construction cleanly clears pending conversion state (`on_building_cancelled`) so empty-slot exploits cannot happen.
 - **Dedicated Game Rules Tab (`Smart Building Conversion`)**:

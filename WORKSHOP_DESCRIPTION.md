@@ -1,4 +1,4 @@
-[h1]Smart Building Conversion (v1.1.0)[/h1]
+[h1]Smart Building Conversion (v1.1.1)[/h1]
 [b]Stop losing decades of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button![/b]
 
 In vanilla Crusader Kings III, replacing a high-level building forces you to start over from Level 1, discouraging you from ever adapting your domain to new eras or strategies.
@@ -13,8 +13,8 @@ In vanilla Crusader Kings III, replacing a high-level building forces you to sta
 [h2]Features[/h2]
 [list]
 [*] [b]100% Native UX[/b]: Works directly through CK3's built-in Replace button — no extra UI clutter.
-[*] [b]Complete CK3 1.21 (Florin) Coverage (609 Series)[/b]: Covers [b]58 primary district series[/b] and [b]551 sub-building series[/b] across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
-[*] [b]Primary-Level Cap & Capacity Safety[/b]: Sub-buildings NEVER upgrade past their host primary building's [i]district_level_requirement[/i], and primary-district replacements cleanly isolate primary vs. sub-building conversion state so shrinking slots (Lv 4 → Lv 3) stay 100% bug-free.
+[*] [b]Complete CK3 1.21 (Florin) Coverage (609 Series, Tiers 1–10)[/b]: Covers [b]58 primary district series[/b] and [b]551 sub-building series[/b] across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
+[*] [b]Strict Rule & Cap Safety[/b]: Sub-buildings NEVER upgrade past their host primary building's [i]district_level_requirement[/i]; primary buildings also respect holding-level ([i]holding_district_level_*[/i]) and era/innovation requirements; and primary-district replacements cleanly isolate primary vs. sub-building conversion state.
 [*] [b]Dedicated "Smart Building Conversion" Game Rules Tab[/b]:
   - [i]Keep Level - 1 (Recommended, Default)[/i]: Balanced renovation trade-off that prevents free mid-war building exploits while saving huge time & gold.
   - [i]Keep 100% Full Level[/i]: Preserves the exact previous building level.
