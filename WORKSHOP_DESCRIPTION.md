@@ -10,6 +10,11 @@ In vanilla Crusader Kings III, replacing a high-level building forces you to sta
 [*] As soon as it finishes, your new building automatically inherits the old foundations and upgrades to [b]Level (Old - 1)[/b] (e.g. Lv 5 → Lv 4) — or [b]100% Full Level[/b] via Game Rule!
 [/olist]
 
+[h2]What's New in v1.2.0[/h2]
+[list]
+[*] [b]CK3 1.21 (Florin) District-Scoped Upgrade Fix[/b]: Fixed a CK3 1.21 engine scope requirement where [i]add_building[/i] must run inside the building's [i]district[/i] scope rather than [i]province[/i] scope. Replaced high-level buildings now reliably upgrade upon completion across all 609 series with zero error.log entries!
+[/list]
+
 [h2]Features[/h2]
 [list]
 [*] [b]100% Native UX[/b]: Works directly through CK3's built-in Replace button — no extra UI clutter.

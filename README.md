@@ -3,7 +3,10 @@
 > **Stop losing years of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button!**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
+[![Version](https://img.shields.io/badge/Release-v1.2.0-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) before modifying `sbc_building_effects.txt` (critical token-saving & CK3 `1.21` district-scope rules).
 
 ---
 
@@ -19,6 +22,8 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 ---
 
 ## Features (`v1.2.0`)
+
+- **CK3 `1.21 (Florin)` Native District-Scoped Upgrades (`v1.2.0`)**: Automatically locates the matching `regular_district` or `holding_district` and runs `add_building` inside the proper `district` scope (`sbc_upgrade_building_in_district`), ensuring reliable upgrades across all 609 building series with zero `error.log` errors.
 
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
 - **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series, Tiers 1–10)**: Covers **58 primary district series** (including 10-tier resource lines) and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
