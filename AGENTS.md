@@ -40,6 +40,7 @@
 3. **Never Exceed Vanilla Caps**:
    - Sub-buildings must obey host `district_level_requirement`; primary/resource buildings must obey `holding_district_level_2/3/4_trigger` and era/innovation `building_*_trigger`.
 4. **Zero `.gui` and Zero Vanilla Building File Overwrites.**
+5. **Docs Split**: Keep `WORKSHOP_DESCRIPTION.md` **short & evergreen** (linking to GitHub for full details so the user doesn't have to constantly update Steam Workshop); put all full specs, numbers & changelogs in `README.md` on GitHub.
 
 ---
 
