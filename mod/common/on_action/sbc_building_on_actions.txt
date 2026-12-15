@@ -39,6 +39,7 @@ on_building_cancelled = {
 
 sbc_on_game_start_snapshot = {
 	effect = {
+		debug_log = "SBC_PROBE: on_game_start_snapshot fired"
 		every_player = {
 			every_held_title = {
 				limit = { tier = tier_barony }
@@ -112,11 +113,15 @@ sbc_on_building_started = {
 			limit = {
 				NOT = { has_variable = sbc_has_snapshot }
 			}
+			debug_log = "SBC_PROBE: on_building_started -> NO_SNAPSHOT_YET (taking initial snapshot)"
 			sbc_snapshot_province_buildings = yes
 			set_variable = { name = sbc_has_snapshot value = yes }
 		}
 		else = {
+			debug_log = "SBC_PROBE: on_building_started -> HAS_SNAPSHOT (running detect)"
 			sbc_detect_replaced_building = yes
+			if = { limit = { has_variable = sbc_pending_primary } debug_log = "SBC_PROBE: on_building_started -> SET sbc_pending_primary" }
+			if = { limit = { has_variable = sbc_pending_sub } debug_log = "SBC_PROBE: on_building_started -> SET sbc_pending_sub" }
 		}
 	}
 }
@@ -129,10 +134,14 @@ sbc_on_building_completed = {
 		county.holder = { is_ai = no }
 	}
 	effect = {
+		debug_log = "SBC_PROBE: on_building_completed -> ENTER"
 		sbc_detect_replaced_building = yes
+		if = { limit = { has_variable = sbc_pending_primary } debug_log = "SBC_PROBE: on_building_completed -> HAS sbc_pending_primary" }
+		if = { limit = { has_variable = sbc_pending_sub } debug_log = "SBC_PROBE: on_building_completed -> HAS sbc_pending_sub" }
 		sbc_apply_converted_level = yes
 		sbc_snapshot_province_buildings = yes
 		set_variable = { name = sbc_has_snapshot value = yes }
+		debug_log = "SBC_PROBE: on_building_completed -> EXIT"
 	}
 }
 
