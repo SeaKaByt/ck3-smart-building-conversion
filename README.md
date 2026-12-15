@@ -3,7 +3,7 @@
 > **Stop losing years of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button!**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v1.2.0-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
+[![Version](https://img.shields.io/badge/Release-v1.2.1--beta-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) before modifying `sbc_building_effects.txt` (critical token-saving & CK3 `1.21` district-scope rules).
@@ -21,11 +21,11 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ---
 
-## Features (`v1.2.0`)
+## Features
 
-- **CK3 `1.21 (Florin)` Native District-Scoped Upgrades (`v1.2.0`)**: Automatically locates the matching `regular_district` or `holding_district` and runs `add_building` inside the proper `district` scope (`sbc_upgrade_building_in_district`), ensuring reliable upgrades across all 609 building series with zero `error.log` errors.
-
+- **CK3 `1.21 (Florin)` Native District-Scoped Upgrades**: Automatically locates the matching `regular_district` or `holding_district` and runs `add_building` inside the proper `district` scope (`sbc_upgrade_building_in_district`), ensuring reliable upgrades across all 609 building series with zero `error.log` errors.
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
+- **Mid-Save & Conquest Compatible**: Safe to add mid-save. Snapshots player holdings on game start, yearly pulse, title gain (`on_title_gain`), and construction start (`sbc_has_snapshot`), and detects the replaced building at completion time when CK3 removes the old structure.
 - **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series, Tiers 1–10)**: Covers **58 primary district series** (including 10-tier resource lines) and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
 - **Strict Vanilla Rule Enforcement (Cap, Holding Tier & Era Safety)**:
   - **Sub-building level NEVER exceeds its host primary building's `district_level_requirement`**: Even in *100% Full Level* mode, a sub-building is safely clamped to what its current host primary building allows.
@@ -37,15 +37,15 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
   - **Keep 100% Full Level**: Preserves the exact previous level (clamped safely to the new building's max level).
   - **Disabled**: Vanilla behavior.
 - **Zero Performance Impact**: Tracks only player domain holdings on construction start/completion and yearly pulse.
-- **100% UI & Modlist Compatible**: Zero `.gui` overwrites and zero vanilla building-file overwrites. Works cleanly alongside **Ambitious & Reactive AI**, **More Interactive Vassals**, and UI mods.
+- **100% UI & Modlist Compatible**: Zero `.gui` overwrites and zero vanilla building-file overwrites. Works cleanly alongside **Realpolitik AI**, **Court Education Manager**, **More Interactive Vassals**, and UI mods.
 - **Languages**: English & Traditional Chinese (`繁體中文`).
 
 ---
 
-## Recommended Collection & Companion Mod
+## Recommended Collection & Companion Mods
 
 - **Steam Workshop Collection**: **[Strategic & Immersive CK3 (1.21 Florin)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855621142)**
-- **Companion Mod**: **[Ambitious & Reactive AI](https://github.com/SeaKaByt/ck3-ambitious-reactive-ai)**
+- **Companion Mods**: **Realpolitik AI** & **Court Education Manager**
 
 ## Feedback & Contributing
 

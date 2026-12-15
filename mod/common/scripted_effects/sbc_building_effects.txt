@@ -1,4 +1,4 @@
-# Smart Building Conversion v1.2.0 - Auto-Generated from CK3 1.21.1.1
+﻿# Smart Building Conversion v1.2.0 - Auto-Generated from CK3 1.21.1.1
 # Covers 58 primary building series (up to tier 10) + 551 sub-building series.
 # Enforces: CK3 1.21 district-scoped add_building, host district_level_requirement, holding_district_level_2/3/4_trigger, and era/innovation triggers.
 

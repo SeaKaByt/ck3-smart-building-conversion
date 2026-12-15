@@ -1,4 +1,4 @@
-[h1]Smart Building Conversion (v1.2.0)[/h1]
+[h1]Smart Building Conversion[/h1]
 [b]Stop restarting from Level 1 when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button.[/b]
 
 [h2]How It Works[/h2]
