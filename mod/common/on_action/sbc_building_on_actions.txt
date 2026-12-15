@@ -1,4 +1,4 @@
-﻿# Smart Building Conversion v1.2.1-beta - Additive Building Lifecycle Hooks
+﻿# Smart Building Conversion v0.1.0-beta - Additive Building Lifecycle Hooks
 # Zero vanilla overwrites, zero GUI edits.
 
 on_game_start_after_lobby = {
