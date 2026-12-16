@@ -540,25 +540,35 @@
 
       const stage = document.getElementById("stage");
       stage.innerHTML = "";
+      if ((card.slots || []).length === 1) {
+        stage.style.gridTemplateColumns = "1fr";
+        stage.style.maxWidth = "1440px";
+        stage.style.width = "100%";
+        stage.style.marginLeft = "auto";
+        stage.style.marginRight = "auto";
+      }
 
       (card.slots || []).forEach((slot, idx) => {
         const slotCopy = slot[lang] || slot.en;
         const frame = document.createElement("section");
         frame.className = "frame-card";
 
-        const header = document.createElement("div");
-        header.className = "frame-header";
+        if (!slot.hide_header) {
+          const header = document.createElement("div");
+          header.className = "frame-header";
 
-        const label = document.createElement("span");
-        label.className = "frame-label";
-        label.textContent = slotCopy.label;
+          const label = document.createElement("span");
+          label.className = "frame-label";
+          label.textContent = slotCopy.label;
 
-        const index = document.createElement("span");
-        index.className = "frame-index";
-        index.textContent = "0" + (idx + 1);
+          const index = document.createElement("span");
+          index.className = "frame-index";
+          index.textContent = "0" + (idx + 1);
 
-        header.appendChild(label);
-        header.appendChild(index);
+          header.appendChild(label);
+          header.appendChild(index);
+          frame.appendChild(header);
+        }
 
         const body = document.createElement("div");
         body.className = "frame-body";
@@ -602,7 +612,6 @@
           body.appendChild(placeholder);
         }
 
-        frame.appendChild(header);
         frame.appendChild(body);
         stage.appendChild(frame);
       });

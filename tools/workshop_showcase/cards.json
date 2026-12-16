@@ -9,145 +9,25 @@
     {
       "id": "01_lossless_conversion",
       "en": {
-        "title": "Never Rebuild From Level I Again",
-        "subtitle": "Use CK3's native Replace Building button — your new building automatically inherits your previous tier"
+        "title": "Replace Buildings Without Starting Over",
+        "subtitle": "Keep Level - 1 (Default) or 100% Full Level across all 6 CK3 1.21 district types"
       },
       "tc": {
-        "title": "改建高等級建築，不再從 1 級重頭開始",
-        "subtitle": "直接使用原版「替換建築」按鈕，完工後自動繼承原有等級"
+        "title": "改建建築，無需從頭再來",
+        "subtitle": "支援全 6 種 CK3 1.21 行政區劃，可選保留原等級 - 1（預設）或 100% 完整繼承"
       },
       "slots": [
         {
-          "file": "sbc_banner.jpg",
+          "file": "sbc_before_after_clean.jpg",
           "fit": "contain",
+          "hide_header": true,
           "en": {
-            "label": "In-Game Lossless Conversion",
-            "capture_hint": "sbc_banner.jpg"
+            "label": "Lossless Building Conversion",
+            "capture_hint": "sbc_before_after_clean.jpg"
           },
           "tc": {
-            "label": "遊戲內無損改建通知",
-            "capture_hint": "sbc_banner.jpg"
-          }
-        },
-        {
-          "type": "highlights",
-          "en": {
-            "label": "Seamless & Native Design",
-            "items": [
-              {
-                "icon": "&#9874;",
-                "title": "Native Replace Button",
-                "desc": "Zero extra menus or custom UI panels. Click CK3's standard Replace Building button and build normally."
-              },
-              {
-                "icon": "&#9733;",
-                "title": "Automatic Level Inheritance",
-                "desc": "Once Level I finishes, the new building automatically upgrades to match your previous tier (e.g. Level V → IV or V)."
-              },
-              {
-                "icon": "&#9881;",
-                "title": "Zero Vanilla Overwrites",
-                "desc": "No vanilla building or .gui files are modified. Compatible with existing saves and major overhauls."
-              }
-            ]
-          },
-          "tc": {
-            "label": "原版相容設計",
-            "items": [
-              {
-                "icon": "&#9874;",
-                "title": "原生替換按鈕",
-                "desc": "無需額外選單或介面，直接點擊 CK3 原版「替換建築」即可。"
-              },
-              {
-                "icon": "&#9733;",
-                "title": "自動繼承原有等級",
-                "desc": "一級建築完工後立即自動升階至原有等級（保留原等級 - 1 或 100% 無損）。"
-              },
-              {
-                "icon": "&#9881;",
-                "title": "零原版檔案覆蓋",
-                "desc": "不覆蓋任何原版建築或介面檔案，支援中途存檔與大型模組。"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "02_all_districts_and_rules",
-      "en": {
-        "title": "Works Across Every CK3 1.21 District",
-        "subtitle": "Full Florin district coverage with configurable Game Rules and strict era & holding-tier safety caps"
-      },
-      "tc": {
-        "title": "全面支援 CK3 1.21 所有行政區劃",
-        "subtitle": "涵蓋全部 6 種區劃作用域，並內建可調遊戲規則與時代上限保護"
-      },
-      "slots": [
-        {
-          "file": "sbc_resource_lv5_feed.jpg",
-          "fit": "contain",
-          "en": {
-            "label": "Live Feed: Cattle Ranch → Level V",
-            "capture_hint": "sbc_resource_lv5_feed.jpg"
-          },
-          "tc": {
-            "label": "即時動態：牧牛場 → 五級完成",
-            "capture_hint": "sbc_resource_lv5_feed.jpg"
-          }
-        },
-        {
-          "type": "highlights",
-          "en": {
-            "label": "District Coverage & Game Rules",
-            "items": [
-              {
-                "icon": "&#9812;",
-                "title": "All 6 CK3 1.21 District Types",
-                "desc": "Supports Regular, Holding, Resource, Trade Post, Great, and Special districts across your entire realm."
-              },
-              {
-                "icon": "&#9878;",
-                "title": "Rule: Keep Level - 1 (Default)",
-                "desc": "Balanced default preserves most of your investment while keeping a slight strategic cost to pivoting."
-              },
-              {
-                "icon": "&#10004;",
-                "title": "Rule: 100% Full Level",
-                "desc": "Prefer zero level loss when remodeling? Switch to 100% Full Level anytime in Game Rules."
-              },
-              {
-                "icon": "&#9888;",
-                "title": "Strict Cap & Cancel Safety",
-                "desc": "Never bypasses era innovations, holding tiers, or primary host caps; canceling construction safely clears state."
-              }
-            ]
-          },
-          "tc": {
-            "label": "支援區劃與遊戲規則",
-            "items": [
-              {
-                "icon": "&#9812;",
-                "title": "全 6 種 CK3 1.21 行政區劃",
-                "desc": "完整涵蓋一般、領地、資源、貿易站、大型與特殊行政區。"
-              },
-              {
-                "icon": "&#9878;",
-                "title": "規則：保留原等級 - 1（預設）",
-                "desc": "兼具平衡與手感，保留絕大部分投資並維持適度改建成本。"
-              },
-              {
-                "icon": "&#10004;",
-                "title": "規則：100% 無損繼承",
-                "desc": "可在遊戲規則切換為 100% 完整繼承原建築等級。"
-              },
-              {
-                "icon": "&#9888;",
-                "title": "嚴格上限與取消保護",
-                "desc": "嚴守時代革新、領地等級與主建築上限，取消建造時安全清除狀態。"
-              }
-            ]
+            "label": "無損建築改建",
+            "capture_hint": "sbc_before_after_clean.jpg"
           }
         }
       ]
