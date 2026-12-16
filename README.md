@@ -3,7 +3,7 @@
 > **Stop losing years of construction and thousands of gold when replacing high-level buildings — preserve your building level automatically using CK3's native Replace button!**
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
-[![Version](https://img.shields.io/badge/Release-v0.1.0--beta-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
+[![Version](https://img.shields.io/badge/Release-v1.0.0-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) before modifying `sbc_building_effects.txt` (critical token-saving & CK3 `1.21` district-scope rules).

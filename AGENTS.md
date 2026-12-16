@@ -1,6 +1,6 @@
 # AGENTS.md — Low-Token Developer Guide (`Smart Building Conversion`)
 
-> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v0.1.0-beta`
+> **Target**: CK3 `1.21.* (Florin)` | **Current Version**: `v1.0.0`
 > **CRITICAL TOKEN WARNING**: `common/scripted_effects/sbc_building_effects.txt` is **~9,000+ lines** (auto-generated for 609 building series, Tiers 1–10). **NEVER call `read_file` on the full file!** Read only lines `1–55` to inspect the pattern, use `Select-String` for targeted lookups, and edit it programmatically via PowerShell/Python.
 
 ---
