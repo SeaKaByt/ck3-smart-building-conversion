@@ -18,16 +18,16 @@
       },
       "slots": [
         {
-          "file": "sbc_before_after_clean.jpg",
+          "file": "sbc_before_after_dark.png",
           "fit": "contain",
           "hide_header": true,
           "en": {
             "label": "Lossless Building Conversion",
-            "capture_hint": "sbc_before_after_clean.jpg"
+            "capture_hint": "sbc_before_after_dark.png"
           },
           "tc": {
             "label": "無損建築改建",
-            "capture_hint": "sbc_before_after_clean.jpg"
+            "capture_hint": "sbc_before_after_dark.png"
           }
         }
       ]
