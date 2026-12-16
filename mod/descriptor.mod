@@ -1,4 +1,4 @@
-version="1.2.0"
+version="1.0.0"
 tags={
 	"Gameplay"
 	"Balance"
@@ -6,5 +6,5 @@ tags={
 }
 name="Smart Building Conversion"
 picture="thumbnail.png"
-supported_version="1.21.*"
+supported_version="1.0.0"
 remote_file_id="3855618383"

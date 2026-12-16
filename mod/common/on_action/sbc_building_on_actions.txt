@@ -13,6 +13,12 @@ yearly_playable_pulse = {
 	}
 }
 
+on_title_gain = {
+	on_actions = {
+		sbc_on_title_gain_snapshot
+	}
+}
+
 on_building_started = {
 	on_actions = {
 		sbc_on_building_started
@@ -38,6 +44,7 @@ sbc_on_game_start_snapshot = {
 				limit = { tier = tier_barony }
 				title_province ?= {
 					sbc_snapshot_province_buildings = yes
+					set_variable = { name = sbc_has_snapshot value = yes }
 				}
 			}
 		}
@@ -56,6 +63,38 @@ sbc_on_yearly_player_snapshot = {
 			limit = { tier = tier_barony }
 			title_province ?= {
 				sbc_snapshot_province_buildings = yes
+				set_variable = { name = sbc_has_snapshot value = yes }
+			}
+		}
+	}
+}
+
+# Root = new holder, scope:title = gained title
+sbc_on_title_gain_snapshot = {
+	trigger = {
+		is_ai = no
+		NOT = { has_game_rule = sbc_mode_off }
+		exists = scope:title
+	}
+	effect = {
+		if = {
+			limit = {
+				scope:title = { tier = tier_barony }
+			}
+			scope:title.title_province ?= {
+				sbc_snapshot_province_buildings = yes
+				set_variable = { name = sbc_has_snapshot value = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:title = { tier = tier_county }
+			}
+			scope:title = {
+				every_county_province = {
+					sbc_snapshot_province_buildings = yes
+					set_variable = { name = sbc_has_snapshot value = yes }
+				}
 			}
 		}
 	}
@@ -69,7 +108,16 @@ sbc_on_building_started = {
 		county.holder = { is_ai = no }
 	}
 	effect = {
-		sbc_detect_replaced_building = yes
+		if = {
+			limit = {
+				NOT = { has_variable = sbc_has_snapshot }
+			}
+			sbc_snapshot_province_buildings = yes
+			set_variable = { name = sbc_has_snapshot value = yes }
+		}
+		else = {
+			sbc_detect_replaced_building = yes
+		}
 	}
 }
 
@@ -81,8 +129,10 @@ sbc_on_building_completed = {
 		county.holder = { is_ai = no }
 	}
 	effect = {
+		sbc_detect_replaced_building = yes
 		sbc_apply_converted_level = yes
 		sbc_snapshot_province_buildings = yes
+		set_variable = { name = sbc_has_snapshot value = yes }
 	}
 }
 
@@ -98,5 +148,6 @@ sbc_on_building_cancelled = {
 		if = { limit = { has_variable = sbc_pending_primary } remove_variable = sbc_pending_primary }
 		if = { limit = { has_variable = sbc_pending_sub } remove_variable = sbc_pending_sub }
 		sbc_snapshot_province_buildings = yes
+		set_variable = { name = sbc_has_snapshot value = yes }
 	}
 }
