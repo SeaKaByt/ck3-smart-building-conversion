@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Realpolitik AI — Steam Workshop Showcase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #090c12;
+      color: #f3ead8;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 72px 34px 72px;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 34%, rgba(36, 47, 68, 0.92) 0%, rgba(16, 21, 32, 0.96) 58%, rgba(8, 10, 16, 1) 100%);
+    }
+
+    /* Subtle parchment-gold outer accent border (Pyrates-inspired) */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(212, 174, 96, 0.26);
+      box-shadow: inset 0 0 0 1px rgba(212, 174, 96, 0.08);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Atmospheric map backdrop (loaded if screenshots/bg_map.png or .jpg exists) */
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-map-img {
+      position: absolute;
+      inset: -32px;
+      width: calc(100% + 64px);
+      height: calc(100% + 64px);
+      object-fit: cover;
+      filter: blur(14px) brightness(0.36) saturate(0.68) contrast(1.12);
+      opacity: 0.94;
+    }
+
+    /* Dark vignette & subtle antique gold glow overlay */
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 18%, rgba(200, 162, 88, 0.13) 0%, rgba(200, 162, 88, 0) 70%),
+        radial-gradient(ellipse 95% 85% at 50% 50%, rgba(10, 13, 20, 0.18) 35%, rgba(6, 8, 13, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle cartographic grid lines when no bg_map is present */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(to right, #c8a258 1px, transparent 1px),
+        linear-gradient(to bottom, #c8a258 1px, transparent 1px);
+      background-size: 96px 96px;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fff5cf 0%, #ebd082 42%, #c89b44 82%, #9e7328 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.92)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95));
+    }
+
+    body.lang-tc .headline {
+      font-family: "Noto Serif TC", "PMingLiU", "DFKai-SB", Georgia, serif;
+      font-size: 62px;
+      letter-spacing: 0.07em;
+    }
+
+    .subtitle {
+      font-family: "Segoe UI", "Microsoft JhengHei", Arial, sans-serif;
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #eee5d3;
+      letter-spacing: 0.015em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      max-width: 1680px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.lang-tc .subtitle {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 540px;
+      margin-top: 2px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(200, 162, 88, 0.85) 50%, transparent 100%);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: #e2bd70;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(226, 189, 112, 0.65);
+    }
+
+    /* Center Stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+      margin: 28px 0 22px 0;
+      min-height: 0;
+    }
+
+    .frame-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid #c8a258;
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(19, 23, 33, 0.95) 0%, rgba(10, 13, 19, 0.98) 100%);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.84),
+        0 0 0 1px rgba(15, 18, 26, 0.95),
+        inset 0 0 0 1px rgba(255, 232, 179, 0.16);
+      overflow: hidden;
+    }
+
+    /* Subtle inner bevel */
+    .frame-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(200, 162, 88, 0.24);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .frame-header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 22px;
+      background: linear-gradient(180deg, rgba(28, 33, 46, 0.96) 0%, rgba(16, 19, 28, 0.96) 100%);
+      border-bottom: 1px solid rgba(200, 162, 88, 0.45);
+    }
+
+    .frame-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e4c173;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    body.lang-tc .frame-label {
+      font-family: "Noto Serif TC", "Microsoft JhengHei", Georgia, serif;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: none;
+    }
+
+    .frame-index {
+      font-family: "Consolas", "Segoe UI", monospace;
+      font-size: 13px;
+      color: rgba(238, 229, 211, 0.48);
+      letter-spacing: 0.08em;
+    }
+
+    .frame-body {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #161b26 0%, #0b0e14 100%);
+      overflow: hidden;
+    }
+
+    .shot-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    .shot-img.fit-cover {
+      object-fit: cover;
+    }
+
+    /* Styled Placeholder when screenshot is not dropped yet */
+    .placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 56px;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .placeholder.visible {
+      display: flex;
+    }
+
+    .placeholder-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 162, 88, 0.55);
+      background: rgba(200, 162, 88, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2bd70;
+      font-size: 24px;
+      box-shadow: 0 0 24px rgba(200, 162, 88, 0.14);
+    }
+
+    .placeholder-file {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f3d792;
+      background: rgba(200, 162, 88, 0.12);
+      border: 1px solid rgba(200, 162, 88, 0.42);
+      padding: 6px 16px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .placeholder-hint {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 19px;
+      line-height: 1.55;
+      color: #cfc6b4;
+      max-width: 620px;
+    }
+
+    .placeholder-crop {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      color: rgba(200, 162, 88, 0.72);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* System Highlights / Icon Card (Levy Rework mixed layout) */
+    .highlights-list {
+      width: 100%;
+      height: 100%;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 16px 20px;
+      background: linear-gradient(90deg, rgba(200, 162, 88, 0.09) 0%, rgba(20, 25, 36, 0.65) 100%);
+      border: 1px solid rgba(200, 162, 88, 0.28);
+      border-left: 3px solid #d4ae60;
+      border-radius: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .highlight-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 174, 96, 0.55);
+      background: radial-gradient(circle at 50% 35%, rgba(212, 174, 96, 0.22) 0%, rgba(24, 28, 38, 0.9) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      color: #f0d084;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .highlight-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .highlight-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f4d896;
+      letter-spacing: 0.02em;
+    }
+
+    body.lang-tc .highlight-title {
+      font-family: "Noto Serif TC", "Microsoft JhengHei", Georgia, serif;
+      font-size: 21px;
+      letter-spacing: 0.04em;
+    }
+
+    .highlight-desc {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #d6cebe;
+    }
+
+    body.lang-tc .highlight-desc {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 16px;
+    }
+
+    /* Footer & Pyrates-inspired Tagline Bar */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      background: linear-gradient(90deg, rgba(16, 20, 29, 0.85) 0%, rgba(26, 31, 44, 0.92) 50%, rgba(16, 20, 29, 0.85) 100%);
+      border-top: 1px solid rgba(200, 162, 88, 0.35);
+      border-bottom: 1px solid rgba(200, 162, 88, 0.2);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-diamond {
+      width: 7px;
+      height: 7px;
+      background: #d4ae60;
+      transform: rotate(45deg);
+    }
+
+    .footer-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #e2bd70;
+      text-transform: uppercase;
+    }
+
+    body.lang-tc .footer-text {
+      font-family: "Noto Serif TC", "Microsoft JhengHei", Georgia, serif;
+      letter-spacing: 0.16em;
+    }
+
+    .footer-tagline {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: rgba(238, 229, 211, 0.72);
+      text-transform: uppercase;
+    }
+
+    body.lang-tc .footer-tagline {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <div class="canvas">
+    <div class="bg-layer">
+      <div class="bg-grid"></div>
+      <img class="bg-map-img" src="screenshots/bg_map.png" alt="" onerror="this.style.display='none'" />
+      <img class="bg-map-img" src="screenshots/bg_map.jpg" alt="" onerror="this.style.display='none'" />
+      <div class="bg-vignette"></div>
+    </div>
+
+    <header class="header">
+      <h1 class="headline" id="headline"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-diamond"></div>
+        <div class="divider-line"></div>
+      </div>
+    </header>
+
+    <main class="stage" id="stage"></main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <div class="footer-diamond"></div>
+        <span class="footer-text" id="footer-text"></span>
+      </div>
+      <span class="footer-tagline" id="footer-tagline"></span>
+    </footer>
+  </div>
+
+  <script>
+    // Default inlined data (overridden automatically by render.ps1 from cards.json)
+    window.CARDS_DATA = window.CARDS_DATA || /* __CARDS_JSON__ */ {
+      "mod": {
+        "name_en": "REALPOLITIK AI",
+        "name_tc": "REALPOLITIK AI · 現實政治"
+      },
+      "cards": [
+        {
+          "id": "01_coalitions",
+          "en": {
+            "title": "Anti-Hegemon Coalitions",
+            "subtitle": "Conquests build Aggressive Expansion and Tension — culminating in Ultimatums and Punitive Wars"
+          },
+          "tc": {
+            "title": "反霸權包圍網與懲戒戰爭",
+            "subtitle": "侵略擴張會累積警戒值與包圍網張力，最終觸發最後通牒與多國懲戒戰爭"
+          },
+          "slots": [
+            {
+              "file": "shot1_ledger.png",
+              "fit": "contain",
+              "crop_hint": "16:10 or 4:3 UI panel crop",
+              "en": {
+                "label": "Strategic Intelligence Ledger",
+                "capture_hint": "Capture the Strategic Intelligence Ledger decision window showing Aggressive Expansion (AE) tiers and Coalition Tension."
+              },
+              "tc": {
+                "label": "戰略情報總覽",
+                "capture_hint": "擷取「戰略情報總覽」決議視窗，顯示侵略擴張警戒值（AE）階級與包圍網張力。"
+              }
+            },
+            {
+              "file": "shot1_ultimatum.png",
+              "fit": "contain",
+              "crop_hint": "16:10 event or confederation badge crop",
+              "en": {
+                "label": "Coalition Ultimatum & Punitive War",
+                "capture_hint": "Capture the Coalition Ultimatum event (arai_coalition.0001), Tension bar, or Anti-Hegemon Confederation badge."
+              },
+              "tc": {
+                "label": "包圍網最後通牒與懲戒戰爭",
+                "capture_hint": "擷取包圍網最後通牒事件（arai_coalition.0001）、張力條或反霸權同盟徽章。"
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    (function renderCard() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get("lang") === "tc" ? "tc" : "en";
+      const cardId = params.get("card") || "01_coalitions";
+
+      document.body.className = "lang-" + lang;
+      document.documentElement.lang = lang === "tc" ? "zh-Hant" : "en";
+
+      const data = window.CARDS_DATA;
+      const card = (data.cards || []).find((c) => c.id === cardId) || data.cards[0];
+      const copy = card[lang] || card.en;
+
+      document.getElementById("headline").textContent = copy.title;
+      document.getElementById("subtitle").textContent = copy.subtitle;
+      document.getElementById("footer-text").textContent =
+        lang === "tc" ? data.mod.name_tc : data.mod.name_en;
+      document.getElementById("footer-tagline").textContent =
+        (copy.tagline) || (lang === "tc" ? data.mod.tagline_tc : data.mod.tagline_en) || "";
+
+      const stage = document.getElementById("stage");
+      stage.innerHTML = "";
+
+      (card.slots || []).forEach((slot, idx) => {
+        const slotCopy = slot[lang] || slot.en;
+        const frame = document.createElement("section");
+        frame.className = "frame-card";
+
+        const header = document.createElement("div");
+        header.className = "frame-header";
+
+        const label = document.createElement("span");
+        label.className = "frame-label";
+        label.textContent = slotCopy.label;
+
+        const index = document.createElement("span");
+        index.className = "frame-index";
+        index.textContent = "0" + (idx + 1);
+
+        header.appendChild(label);
+        header.appendChild(index);
+
+        const body = document.createElement("div");
+        body.className = "frame-body";
+
+        if (slot.type === "highlights" && Array.isArray(slotCopy.items)) {
+          const list = document.createElement("div");
+          list.className = "highlights-list";
+          slotCopy.items.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "highlight-item";
+            row.innerHTML =
+              '<div class="highlight-icon">' + (item.icon || "&#9733;") + "</div>" +
+              '<div class="highlight-text">' +
+              '<div class="highlight-title">' + item.title + "</div>" +
+              '<div class="highlight-desc">' + item.desc + "</div>" +
+              "</div>";
+            list.appendChild(row);
+          });
+          body.appendChild(list);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "placeholder";
+          placeholder.innerHTML =
+            '<div class="placeholder-icon">&#9733;</div>' +
+            '<div class="placeholder-file">screenshots/' + slot.file + "</div>" +
+            '<p class="placeholder-hint">' + slotCopy.capture_hint + "</p>" +
+            (slot.crop_hint
+              ? '<span class="placeholder-crop">' + slot.crop_hint + "</span>"
+              : "");
+
+          const img = document.createElement("img");
+          img.className = "shot-img" + (slot.fit === "cover" ? " fit-cover" : "");
+          img.src = "screenshots/" + slot.file;
+          img.alt = slotCopy.label;
+          img.onerror = function () {
+            img.style.display = "none";
+            placeholder.classList.add("visible");
+          };
+
+          body.appendChild(img);
+          body.appendChild(placeholder);
+        }
+
+        frame.appendChild(header);
+        frame.appendChild(body);
+        stage.appendChild(frame);
+      });
+    })();
+  </script>
+</body>
+</html>
