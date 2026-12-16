@@ -23,7 +23,7 @@ In vanilla Crusader Kings III, clicking **Replace Building** on a Level 5 buildi
 
 ## Features
 
-- **CK3 `1.21 (Florin)` Native District-Scoped Upgrades**: Automatically locates the matching `regular_district` or `holding_district` and runs `add_building` inside the proper `district` scope (`sbc_upgrade_building_in_district`), ensuring reliable upgrades across all 609 building series with zero `error.log` errors.
+- **CK3 `1.21 (Florin)` Native District-Scoped Upgrades**: Automatically locates the matching district (`regular_district`, `holding_district`, `resource_district`, `trade_post_district`, `great_district`, and `special_district`) and runs `add_building` inside the proper `district` scope (`sbc_upgrade_building_in_district`), ensuring reliable upgrades across all 609 building series with zero `error.log` errors.
 - **Works Natively with CK3's Replace Button**: No extra UI buttons or decisions required.
 - **Mid-Save & Conquest Compatible**: Safe to add mid-save. Snapshots player holdings on game start, yearly pulse, title gain (`on_title_gain`), and construction start (`sbc_has_snapshot`), and detects the replaced building at completion time when CK3 removes the old structure.
 - **Complete CK3 `1.21.* (Florin)` Coverage (609 Building Series, Tiers 1–10)**: Covers **58 primary district series** (including 10-tier resource lines) and **551 sub-building series** across Regular, Duchy Capital/Office, Resource District, Holding District, Great District, Trade Post, and Entrepot buildings.
