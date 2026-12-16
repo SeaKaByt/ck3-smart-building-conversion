@@ -6,7 +6,6 @@
 sbc_upgrade_building_in_district = {
 	if = {
 		limit = { any_built_regular_district = { has_building = $TIER1$ } }
-		debug_log = "SBC_PROBE: upgrade matched regular_district"
 		random_built_regular_district = {
 			limit = { has_building = $TIER1$ }
 			add_building = $TARGET$
@@ -14,13 +13,33 @@ sbc_upgrade_building_in_district = {
 	}
 	else_if = {
 		limit = { holding_district ?= { has_building = $TIER1$ } }
-		debug_log = "SBC_PROBE: upgrade matched holding_district"
 		holding_district ?= {
 			add_building = $TARGET$
 		}
 	}
-	else = {
-		debug_log = "SBC_PROBE: upgrade FAILED - no regular/holding district matched TIER1"
+	else_if = {
+		limit = { resource_district ?= { has_building = $TIER1$ } }
+		resource_district ?= {
+			add_building = $TARGET$
+		}
+	}
+	else_if = {
+		limit = { trade_post_district ?= { has_building = $TIER1$ } }
+		trade_post_district ?= {
+			add_building = $TARGET$
+		}
+	}
+	else_if = {
+		limit = { great_district ?= { has_building = $TIER1$ } }
+		great_district ?= {
+			add_building = $TARGET$
+		}
+	}
+	else_if = {
+		limit = { special_district ?= { has_building = $TIER1$ } }
+		special_district ?= {
+			add_building = $TARGET$
+		}
 	}
 }
 

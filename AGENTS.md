@@ -33,7 +33,7 @@
 
 1. **`add_building` MUST run in `district` scope (NEVER `province` scope!)**:
    - In CK3 `1.21`, `has_building` works on `province`, but `add_building` on `province` throws `Wrong scope for effect: province, expected district` and silently fails!
-   - Always upgrade via `sbc_upgrade_building_in_district = { TIER1 = <tier1_id> TARGET = <target_id> }`, which locates the matching `random_built_regular_district` or `holding_district ?= {}` and calls `add_building` inside it.
+   - Always upgrade via `sbc_upgrade_building_in_district = { TIER1 = <tier1_id> TARGET = <target_id> }`, which locates the matching `random_built_regular_district`, `holding_district`, `resource_district`, `trade_post_district`, `great_district`, or `special_district` and calls `add_building` inside it.
 2. **Isolate Primary vs. Sub-Building State**:
    - Use `sbc_pending_primary` for primary district buildings and `sbc_pending_sub` for sub-buildings (never reintroduce legacy `sbc_pending_level`).
    - Clear both variables on `on_building_cancelled` to prevent cancel exploits.
@@ -52,7 +52,7 @@ $m='C:\Users\user\Documents\Paradox Interactive\Crusader Kings III\mod\smart_bui
 $r='C:\Users\user\.gemini\antigravity\scratch\ck3-smart-building-conversion'
 Get-ChildItem "$m\common" -Filter *.txt -Recurse | ForEach-Object { $o=0;$c=0; Get-Content $_ | ForEach-Object { $s=($_ -split '#',2)[0]; $o+=([regex]::Matches($s,'\{')).Count; $c+=([regex]::Matches($s,'\}')).Count }; if($o -ne $c){ throw "Brace mismatch: $_ ($o/$c)" } }
 $rawAdd = (Select-String "$m\common\scripted_effects\sbc_building_effects.txt" -Pattern "add_building\s*=").Count
-if ($rawAdd -ne 2) { throw "Expected exactly 2 add_building calls inside sbc_upgrade_building_in_district, found $rawAdd" }
+if ($rawAdd -ne 6) { throw "Expected exactly 6 add_building calls inside sbc_upgrade_building_in_district, found $rawAdd" }
 Get-ChildItem "$m\localization" -Filter *.yml -Recurse | ForEach-Object { $b=[IO.File]::ReadAllBytes($_); if($b[0]-ne 0xEF -or $b[1]-ne 0xBB -or $b[2]-ne 0xBF){ throw "Missing UTF-8 BOM: $_" } }
 robocopy "$m\common" "$r\mod\common" /MIR /NFL /NDL /NJH /NJS | Out-Null
 robocopy "$m\localization" "$r\mod\localization" /MIR /NFL /NDL /NJH /NJS | Out-Null
