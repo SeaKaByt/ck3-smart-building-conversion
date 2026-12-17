@@ -4,9 +4,7 @@
 
 [![CK3 Version](https://img.shields.io/badge/CK3-1.21.*%20(Florin)-gold)](https://www.paradoxinteractive.com/games/crusader-kings-iii)
 [![Version](https://img.shields.io/badge/Release-v1.0.0-brightgreen)](https://github.com/SeaKaByt/ck3-smart-building-conversion)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-> **For Contributors & AI Agents**: Read [AGENTS.md](AGENTS.md) before modifying `sbc_building_effects.txt` (critical token-saving & CK3 `1.21` district-scope rules).
+![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)
 
 ---
 
